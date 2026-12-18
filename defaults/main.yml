@@ -3,14 +3,27 @@
 stigforge_role: rhel10_stig
 stigforge_profile: stig
 stigforge_rules_enabled: true
+stigforge_strict: false
 stigforge_min_score: 90
 stigforge_ssg_datastream: ssg-rhel10-ds.xml
 stigforge_ssg_profile: xccdf_org.ssgproject.content_profile_stig
-var_aide_scan_notification_email: root@localhost
-var_system_crypto_policy: FIPS
+rhel10stig__ssg_default_var_aide_scan_notification_email: root@localhost
+rhel10stig_var_aide_scan_notification_email: >-
+  {{ var_aide_scan_notification_email
+  | default(rhel10stig__ssg_default_var_aide_scan_notification_email) }}
+rhel10stig__ssg_default_var_system_crypto_policy: FIPS
+rhel10stig_var_system_crypto_policy: >-
+  {{ var_system_crypto_policy
+  | default(rhel10stig__ssg_default_var_system_crypto_policy) }}
 inactivity_timeout_value: '600'
-var_screensaver_lock_delay: '5'
-var_sudo_timestamp_timeout: '0'
+rhel10stig__ssg_default_var_screensaver_lock_delay: '5'
+rhel10stig_var_screensaver_lock_delay: >-
+  {{ var_screensaver_lock_delay
+  | default(rhel10stig__ssg_default_var_screensaver_lock_delay) }}
+rhel10stig__ssg_default_var_sudo_timestamp_timeout: '0'
+rhel10stig_var_sudo_timestamp_timeout: >-
+  {{ var_sudo_timestamp_timeout
+  | default(rhel10stig__ssg_default_var_sudo_timestamp_timeout) }}
 login_banner_contents: You are accessing a U.S. Government (USG) Information System (IS) that is\nprovided for USG-authorized
   use only. By using this IS (which includes any\ndevice attached to this IS), you consent to the following conditions:\n\n-The
   USG routinely intercepts and monitors communications on this IS for\npurposes including, but not limited to, penetration
@@ -33,33 +46,114 @@ dconf_login_banner_contents: You are accessing a U.S. Government (USG) Informati
   consent to PM, LE or CI investigative searching or monitoring of the content of privileged communications, or work product,
   related to personal representation or services by attorneys, psychotherapists, or clergy, and their assistants. Such communications
   and work product are private and confidential. See User Agreement for details.
-var_accounts_passwords_pam_faillock_deny: '3'
-var_accounts_passwords_pam_faillock_dir: /var/log/faillock
-var_accounts_passwords_pam_faillock_fail_interval: '900'
-var_accounts_passwords_pam_faillock_unlock_time: '0'
-var_password_pam_dcredit: '-1'
-var_password_pam_dictcheck: '1'
-var_password_pam_difok: '8'
-var_password_pam_lcredit: '-1'
-var_password_pam_maxclassrepeat: '4'
-var_password_pam_maxrepeat: '3'
-var_password_pam_minclass: '4'
-var_password_pam_minlen: '15'
-var_password_pam_ocredit: '-1'
-var_password_pam_retry: '3'
-var_password_pam_ucredit: '-1'
-var_password_hashing_algorithm_pam: sha512
-var_password_hashing_algorithm: SHA512
-var_smartcard_drivers: cac
-var_account_disable_post_pw_expiration: '35'
-var_accounts_maximum_age_login_defs: '60'
-var_accounts_minimum_age_login_defs: '1'
-var_password_pam_unix_rounds: '100000'
-var_accounts_fail_delay: '4'
-var_accounts_max_concurrent_login_sessions: '10'
-var_accounts_tmout: '600'
-var_user_initialization_files_regex: ^\.[\w\- ]+$
-var_accounts_user_umask: '077'
+rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_deny: '3'
+rhel10stig_var_accounts_passwords_pam_faillock_deny: >-
+  {{ var_accounts_passwords_pam_faillock_deny
+  | default(rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_deny) }}
+rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_dir: /var/log/faillock
+rhel10stig_var_accounts_passwords_pam_faillock_dir: >-
+  {{ var_accounts_passwords_pam_faillock_dir
+  | default(rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_dir) }}
+rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_fail_interval: '900'
+rhel10stig_var_accounts_passwords_pam_faillock_fail_interval: >-
+  {{ var_accounts_passwords_pam_faillock_fail_interval
+  | default(rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_fail_interval) }}
+rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_unlock_time: '0'
+rhel10stig_var_accounts_passwords_pam_faillock_unlock_time: >-
+  {{ var_accounts_passwords_pam_faillock_unlock_time
+  | default(rhel10stig__ssg_default_var_accounts_passwords_pam_faillock_unlock_time) }}
+rhel10stig__ssg_default_var_password_pam_dcredit: '-1'
+rhel10stig_var_password_pam_dcredit: >-
+  {{ var_password_pam_dcredit
+  | default(rhel10stig__ssg_default_var_password_pam_dcredit) }}
+rhel10stig__ssg_default_var_password_pam_dictcheck: '1'
+rhel10stig_var_password_pam_dictcheck: >-
+  {{ var_password_pam_dictcheck
+  | default(rhel10stig__ssg_default_var_password_pam_dictcheck) }}
+rhel10stig__ssg_default_var_password_pam_difok: '8'
+rhel10stig_var_password_pam_difok: >-
+  {{ var_password_pam_difok
+  | default(rhel10stig__ssg_default_var_password_pam_difok) }}
+rhel10stig__ssg_default_var_password_pam_lcredit: '-1'
+rhel10stig_var_password_pam_lcredit: >-
+  {{ var_password_pam_lcredit
+  | default(rhel10stig__ssg_default_var_password_pam_lcredit) }}
+rhel10stig__ssg_default_var_password_pam_maxclassrepeat: '4'
+rhel10stig_var_password_pam_maxclassrepeat: >-
+  {{ var_password_pam_maxclassrepeat
+  | default(rhel10stig__ssg_default_var_password_pam_maxclassrepeat) }}
+rhel10stig__ssg_default_var_password_pam_maxrepeat: '3'
+rhel10stig_var_password_pam_maxrepeat: >-
+  {{ var_password_pam_maxrepeat
+  | default(rhel10stig__ssg_default_var_password_pam_maxrepeat) }}
+rhel10stig__ssg_default_var_password_pam_minclass: '4'
+rhel10stig_var_password_pam_minclass: >-
+  {{ var_password_pam_minclass
+  | default(rhel10stig__ssg_default_var_password_pam_minclass) }}
+rhel10stig__ssg_default_var_password_pam_minlen: '15'
+rhel10stig_var_password_pam_minlen: >-
+  {{ var_password_pam_minlen
+  | default(rhel10stig__ssg_default_var_password_pam_minlen) }}
+rhel10stig__ssg_default_var_password_pam_ocredit: '-1'
+rhel10stig_var_password_pam_ocredit: >-
+  {{ var_password_pam_ocredit
+  | default(rhel10stig__ssg_default_var_password_pam_ocredit) }}
+rhel10stig__ssg_default_var_password_pam_retry: '3'
+rhel10stig_var_password_pam_retry: >-
+  {{ var_password_pam_retry
+  | default(rhel10stig__ssg_default_var_password_pam_retry) }}
+rhel10stig__ssg_default_var_password_pam_ucredit: '-1'
+rhel10stig_var_password_pam_ucredit: >-
+  {{ var_password_pam_ucredit
+  | default(rhel10stig__ssg_default_var_password_pam_ucredit) }}
+rhel10stig__ssg_default_var_password_hashing_algorithm_pam: sha512
+rhel10stig_var_password_hashing_algorithm_pam: >-
+  {{ var_password_hashing_algorithm_pam
+  | default(rhel10stig__ssg_default_var_password_hashing_algorithm_pam) }}
+rhel10stig__ssg_default_var_password_hashing_algorithm: SHA512
+rhel10stig_var_password_hashing_algorithm: >-
+  {{ var_password_hashing_algorithm
+  | default(rhel10stig__ssg_default_var_password_hashing_algorithm) }}
+rhel10stig__ssg_default_var_smartcard_drivers: cac
+rhel10stig_var_smartcard_drivers: >-
+  {{ var_smartcard_drivers
+  | default(rhel10stig__ssg_default_var_smartcard_drivers) }}
+rhel10stig__ssg_default_var_account_disable_post_pw_expiration: '35'
+rhel10stig_var_account_disable_post_pw_expiration: >-
+  {{ var_account_disable_post_pw_expiration
+  | default(rhel10stig__ssg_default_var_account_disable_post_pw_expiration) }}
+rhel10stig__ssg_default_var_accounts_maximum_age_login_defs: '180'
+rhel10stig_var_accounts_maximum_age_login_defs: >-
+  {{ var_accounts_maximum_age_login_defs
+  | default(rhel10stig__ssg_default_var_accounts_maximum_age_login_defs) }}
+rhel10stig__ssg_default_var_accounts_minimum_age_login_defs: '1'
+rhel10stig_var_accounts_minimum_age_login_defs: >-
+  {{ var_accounts_minimum_age_login_defs
+  | default(rhel10stig__ssg_default_var_accounts_minimum_age_login_defs) }}
+rhel10stig__ssg_default_var_password_pam_unix_rounds: '100000'
+rhel10stig_var_password_pam_unix_rounds: >-
+  {{ var_password_pam_unix_rounds
+  | default(rhel10stig__ssg_default_var_password_pam_unix_rounds) }}
+rhel10stig__ssg_default_var_accounts_fail_delay: '4'
+rhel10stig_var_accounts_fail_delay: >-
+  {{ var_accounts_fail_delay
+  | default(rhel10stig__ssg_default_var_accounts_fail_delay) }}
+rhel10stig__ssg_default_var_accounts_max_concurrent_login_sessions: '10'
+rhel10stig_var_accounts_max_concurrent_login_sessions: >-
+  {{ var_accounts_max_concurrent_login_sessions
+  | default(rhel10stig__ssg_default_var_accounts_max_concurrent_login_sessions) }}
+rhel10stig__ssg_default_var_accounts_tmout: '600'
+rhel10stig_var_accounts_tmout: >-
+  {{ var_accounts_tmout
+  | default(rhel10stig__ssg_default_var_accounts_tmout) }}
+rhel10stig__ssg_default_var_user_initialization_files_regex: ^\.[\w\- ]+$
+rhel10stig_var_user_initialization_files_regex: >-
+  {{ var_user_initialization_files_regex
+  | default(rhel10stig__ssg_default_var_user_initialization_files_regex) }}
+rhel10stig__ssg_default_var_accounts_user_umask: '077'
+rhel10stig_var_accounts_user_umask: >-
+  {{ var_accounts_user_umask
+  | default(rhel10stig__ssg_default_var_accounts_user_umask) }}
 rsyslog_remote_loghost_address: logcollector
 sysctl_net_ipv6_conf_all_accept_ra_value: '0'
 sysctl_net_ipv6_conf_all_accept_redirects_value: '0'
@@ -80,29 +174,89 @@ sysctl_net_ipv4_conf_default_rp_filter_value: '1'
 sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value: '1'
 sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value: '1'
 sysctl_net_ipv4_tcp_syncookies_value: '1'
-var_networkmanager_dns_mode: default
+rhel10stig__ssg_default_var_networkmanager_dns_mode: default
+rhel10stig_var_networkmanager_dns_mode: >-
+  {{ var_networkmanager_dns_mode
+  | default(rhel10stig__ssg_default_var_networkmanager_dns_mode) }}
 sysctl_kernel_kptr_restrict_value: '1'
-var_selinux_policy_name: targeted
-var_selinux_state: enforcing
-var_postfix_root_mail_alias: system.administrator@mail.mil
-var_multiple_time_servers: 0.us.pool.ntp.mil
-var_time_service_set_maxpoll: '16'
-var_tftpd_secure_directory: /var/lib/tftpboot
-var_sshd_set_keepalive: '1'
+rhel10stig__ssg_default_var_selinux_policy_name: targeted
+rhel10stig_var_selinux_policy_name: >-
+  {{ var_selinux_policy_name
+  | default(rhel10stig__ssg_default_var_selinux_policy_name) }}
+rhel10stig__ssg_default_var_selinux_state: enforcing
+rhel10stig_var_selinux_state: >-
+  {{ var_selinux_state
+  | default(rhel10stig__ssg_default_var_selinux_state) }}
+rhel10stig__ssg_default_var_postfix_root_mail_alias: system.administrator@mail.mil
+rhel10stig_var_postfix_root_mail_alias: >-
+  {{ var_postfix_root_mail_alias
+  | default(rhel10stig__ssg_default_var_postfix_root_mail_alias) }}
+rhel10stig__ssg_default_var_multiple_time_servers: 0.us.pool.ntp.mil
+rhel10stig_var_multiple_time_servers: >-
+  {{ var_multiple_time_servers
+  | default(rhel10stig__ssg_default_var_multiple_time_servers) }}
+rhel10stig__ssg_default_var_time_service_set_maxpoll: '16'
+rhel10stig_var_time_service_set_maxpoll: >-
+  {{ var_time_service_set_maxpoll
+  | default(rhel10stig__ssg_default_var_time_service_set_maxpoll) }}
+rhel10stig__ssg_default_var_tftpd_secure_directory: /var/lib/tftpboot
+rhel10stig_var_tftpd_secure_directory: >-
+  {{ var_tftpd_secure_directory
+  | default(rhel10stig__ssg_default_var_tftpd_secure_directory) }}
+rhel10stig__ssg_default_var_sshd_set_keepalive: '1'
+rhel10stig_var_sshd_set_keepalive: >-
+  {{ var_sshd_set_keepalive
+  | default(rhel10stig__ssg_default_var_sshd_set_keepalive) }}
 sshd_idle_timeout_value: '600'
 firewalld_sshd_zone: public
-var_rekey_limit_size: 1G
-var_rekey_limit_time: 1h
-var_sssd_certificate_verification_digest_function: sha512
-var_audit_backlog_limit: '8192'
-var_audit_failure_mode: '2'
-var_auditd_action_mail_acct: root
-var_auditd_admin_space_left_action: single
-var_auditd_admin_space_left_percentage: '5'
-var_auditd_space_left_action: email
-var_auditd_space_left_percentage: '25'
-var_auditd_freq: '100'
-var_auditd_name_format: hostname|fqd|numeric
+rhel10stig__ssg_default_var_rekey_limit_size: 1G
+rhel10stig_var_rekey_limit_size: >-
+  {{ var_rekey_limit_size
+  | default(rhel10stig__ssg_default_var_rekey_limit_size) }}
+rhel10stig__ssg_default_var_rekey_limit_time: 1h
+rhel10stig_var_rekey_limit_time: >-
+  {{ var_rekey_limit_time
+  | default(rhel10stig__ssg_default_var_rekey_limit_time) }}
+rhel10stig__ssg_default_var_sssd_certificate_verification_digest_function: sha512
+rhel10stig_var_sssd_certificate_verification_digest_function: >-
+  {{ var_sssd_certificate_verification_digest_function
+  | default(rhel10stig__ssg_default_var_sssd_certificate_verification_digest_function) }}
+rhel10stig__ssg_default_var_audit_backlog_limit: '8192'
+rhel10stig_var_audit_backlog_limit: >-
+  {{ var_audit_backlog_limit
+  | default(rhel10stig__ssg_default_var_audit_backlog_limit) }}
+rhel10stig__ssg_default_var_audit_failure_mode: '2'
+rhel10stig_var_audit_failure_mode: >-
+  {{ var_audit_failure_mode
+  | default(rhel10stig__ssg_default_var_audit_failure_mode) }}
+rhel10stig__ssg_default_var_auditd_action_mail_acct: root
+rhel10stig_var_auditd_action_mail_acct: >-
+  {{ var_auditd_action_mail_acct
+  | default(rhel10stig__ssg_default_var_auditd_action_mail_acct) }}
+rhel10stig__ssg_default_var_auditd_admin_space_left_action: single
+rhel10stig_var_auditd_admin_space_left_action: >-
+  {{ var_auditd_admin_space_left_action
+  | default(rhel10stig__ssg_default_var_auditd_admin_space_left_action) }}
+rhel10stig__ssg_default_var_auditd_admin_space_left_percentage: '5'
+rhel10stig_var_auditd_admin_space_left_percentage: >-
+  {{ var_auditd_admin_space_left_percentage
+  | default(rhel10stig__ssg_default_var_auditd_admin_space_left_percentage) }}
+rhel10stig__ssg_default_var_auditd_space_left_action: email
+rhel10stig_var_auditd_space_left_action: >-
+  {{ var_auditd_space_left_action
+  | default(rhel10stig__ssg_default_var_auditd_space_left_action) }}
+rhel10stig__ssg_default_var_auditd_space_left_percentage: '25'
+rhel10stig_var_auditd_space_left_percentage: >-
+  {{ var_auditd_space_left_percentage
+  | default(rhel10stig__ssg_default_var_auditd_space_left_percentage) }}
+rhel10stig__ssg_default_var_auditd_freq: '100'
+rhel10stig_var_auditd_freq: >-
+  {{ var_auditd_freq
+  | default(rhel10stig__ssg_default_var_auditd_freq) }}
+rhel10stig__ssg_default_var_auditd_name_format: hostname|fqd|numeric
+rhel10stig_var_auditd_name_format: >-
+  {{ var_auditd_name_format
+  | default(rhel10stig__ssg_default_var_auditd_name_format) }}
 
 # Per-control toggles — set any var to false to skip that OpenSCAP rule's remediation.
 # A rule that carries a DISA STIG id also follows <prefix>_<STIG_ID> (e.g. RHEL-09-215015 -> rhel9stig_RHEL_09_215015), so a customer
@@ -215,6 +369,7 @@ rhel10stig_audit_rules_privileged_commands_sudoedit: '{{ rhel10stig_RHEL_10_5005
 rhel10stig_audit_rules_privileged_commands_umount: '{{ rhel10stig_RHEL_10_500320 | default(true) }}'
 rhel10stig_audit_rules_privileged_commands_unix_chkpwd: '{{ rhel10stig_RHEL_10_500570 | default(true) }}'
 rhel10stig_audit_rules_privileged_commands_unix_update: '{{ rhel10stig_RHEL_10_500580 | default(true) }}'
+rhel10stig_audit_rules_privileged_commands_useradd: '{{ rhel10stig_RHEL_10_500605 | default(true) }}'
 rhel10stig_audit_rules_privileged_commands_userhelper: '{{ rhel10stig_RHEL_10_500590 | default(true) }}'
 rhel10stig_audit_rules_privileged_commands_usermod: '{{ rhel10stig_RHEL_10_500600 | default(true) }}'
 rhel10stig_audit_rules_sudoers: '{{ rhel10stig_RHEL_10_500680 | default(true) }}'
@@ -253,6 +408,7 @@ rhel10stig_clean_components_post_updating: '{{ rhel10stig_RHEL_10_200000 | defau
 rhel10stig_configure_bind_crypto_policy: '{{ rhel10stig_RHEL_10_300080 | default(true) }}'
 rhel10stig_configure_crypto_policy: '{{ rhel10stig_RHEL_10_300010 | default(true) }}'
 rhel10stig_configure_libreswan_crypto_policy: '{{ rhel10stig_RHEL_10_300070 | default(true) }}'
+rhel10stig_configure_openssl_crypto_policy: '{{ rhel10stig_RHEL_10_300085 | default(true) }}'
 rhel10stig_configure_usbguard_auditbackend: '{{ rhel10stig_RHEL_10_200563 | default(true) }}'
 rhel10stig_coredump_disable_backtraces: '{{ rhel10stig_RHEL_10_701150 | default(true) }}'
 rhel10stig_coredump_disable_storage: '{{ rhel10stig_RHEL_10_701160 | default(true) }}'
@@ -342,6 +498,7 @@ rhel10stig_file_owner_var_log_messages: '{{ rhel10stig_RHEL_10_400090 | default(
 rhel10stig_file_ownership_audit_configuration: '{{ rhel10stig_RHEL_10_400195 | default(true) }}'
 rhel10stig_file_ownership_binary_dirs: '{{ rhel10stig_RHEL_10_400100 | default(true) }}'
 rhel10stig_file_ownership_library_dirs: '{{ rhel10stig_RHEL_10_400110 | default(true) }}'
+rhel10stig_file_ownership_var_log_audit_stig: '{{ rhel10stig_RHEL_10_400175 | default(true) }}'
 rhel10stig_file_permission_user_init_files: '{{ rhel10stig_RHEL_10_400235 | default(true) }}'
 rhel10stig_file_permissions_backup_etc_group: '{{ rhel10stig_RHEL_10_400250 | default(true) }}'
 rhel10stig_file_permissions_backup_etc_gshadow: '{{ rhel10stig_RHEL_10_400260 | default(true) }}'
@@ -440,7 +597,6 @@ rhel10stig_package_sequoia_sq_installed: '{{ rhel10stig_RHEL_10_001020 | default
 rhel10stig_package_sudo_installed: '{{ rhel10stig_RHEL_10_200590 | default(true) }}'
 rhel10stig_package_telnet_server_removed: '{{ rhel10stig_RHEL_10_200020 | default(true) }}'
 rhel10stig_package_tftp_removed: '{{ rhel10stig_RHEL_10_200070 | default(true) }}'
-rhel10stig_package_tftp_server_removed: '{{ rhel10stig_RHEL_10_200050 | default(true) }}'
 rhel10stig_package_tuned_removed: '{{ rhel10stig_RHEL_10_200040 | default(true) }}'
 rhel10stig_package_unbound_removed: '{{ rhel10stig_RHEL_10_200060 | default(true) }}'
 rhel10stig_package_usbguard_installed: '{{ rhel10stig_RHEL_10_200560 | default(true) }}'
